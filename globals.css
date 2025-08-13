@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --radius: 16px; }
+  html { @apply antialiased; }
+  body { @apply bg-white text-gray-900; }
+  @media (prefers-color-scheme: dark) {
+    body { @apply bg-black text-gray-100; }
+  }
+  h1 { @apply tracking-tight; }
+}
+
+@layer components {
+  .card { @apply bg-white/70 backdrop-blur border border-black/5 rounded-2xl shadow-sm; }
+  .input { @apply w-full px-3 py-2 rounded-xl border border-black/10 bg-white/60 outline-none focus:ring-2 focus:ring-black/10 focus:border-black/20; }
+  .btn { @apply inline-flex items-center justify-center px-4 py-2 rounded-xl border border-black/90 bg-black text-white font-medium transition active:scale-[0.99]; }
+  .btn-ghost { @apply inline-flex items-center justify-center px-3 py-2 rounded-xl border border-black/10 bg-transparent text-gray-800 hover:bg-black/5; }
+  .seg { @apply inline-flex rounded-xl p-1 border border-black/10 bg-white/60; }
+  .seg > button { @apply px-3 py-1.5 rounded-lg text-sm text-gray-600 hover:text-gray-900; }
+  .seg > button[data-active="true"] { @apply bg-black text-white; }
+}
